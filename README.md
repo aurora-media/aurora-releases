@@ -416,7 +416,8 @@ profiles**. Nobody can sign themselves up.
 Aurora, with what changed and one button. It downloads the build **for its own platform**
 from [aurora-releases](https://github.com/aurora-media/aurora-releases/releases), checks it
 arrived intact, swaps itself, restarts and comes back. *Later* asks again the next day, and
-**Dashboard → Updates** has the same button whenever you want it.
+**Dashboard → Updates** has the same button whenever you want it. Once updated, every
+screen says one time what the new version brings.
 
 The apps look after themselves in the same way:
 
@@ -537,7 +538,9 @@ after twelve idle hours.
 
 ### …get subtitles
 
-Embedded tracks appear on their own. **Search online** searches OpenSubtitles (needs a
+Embedded tracks appear on their own. Those of a Blu-ray are pictures (PGS): your screen draws
+them over the film, so the server has nothing to re-encode. The first time, a large film may
+take some seconds to hand them over; it plays meanwhile. The pictures of a DVD are still burned in. **Search online** searches OpenSubtitles (needs a
 free key, see below).
 
 Either way Aurora lines them up against the film's own audio: a subtitle timed for a

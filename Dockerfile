@@ -5,7 +5,7 @@
 # Nothing is compiled. It downloads the same archive the releases page offers,
 # for amd64 or arm64, whichever this machine is.
 FROM alpine:3.21
-ARG VERSION=v0.7.0
+ARG VERSION=v0.7.1
 ARG TARGETARCH
 RUN apk add --no-cache ffmpeg mkvtoolnix tzdata ca-certificates \
  && case "${TARGETARCH:-$(apk --print-arch)}" in \
