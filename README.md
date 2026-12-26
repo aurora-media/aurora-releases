@@ -59,9 +59,9 @@ along without.
 | You have | Take this |
 |---|---|
 | A Windows PC | `aurora-vX.Y.Z-windows-setup.exe` |
-| A Raspberry Pi (Raspberry Pi OS) | `aurora-vX.Y.Z-linux-arm64.deb` |
-| Debian, Ubuntu, Mint on a normal PC | `aurora-vX.Y.Z-linux-amd64.deb` |
-| Fedora, RHEL, Rocky | `aurora-vX.Y.Z-linux-x86_64.rpm` |
+| A Raspberry Pi (Raspberry Pi OS) | `aurora_vX.Y.Z_arm64.deb` |
+| Debian, Ubuntu, Mint on a normal PC | `aurora_vX.Y.Z_amd64.deb` |
+| Fedora, RHEL, Rocky | `aurora_vX.Y.Z_x86_64.rpm` |
 | A Mac | `aurora-vX.Y.Z-macos-applesilicon.tar.gz` (M1 or later) or `-macos-intel` |
 | A NAS, Unraid, CasaOS, or you already use Docker | [the container image](#docker) |
 
@@ -152,10 +152,10 @@ watch history included.
 
 ```bash
 # Raspberry Pi 4/5 and other ARM boards (64-bit Raspberry Pi OS)
-wget https://github.com/aurora-media/aurora-releases/releases/latest/download/aurora-vX.Y.Z-linux-arm64.deb
+wget https://github.com/aurora-media/aurora-releases/releases/latest/download/aurora_vX.Y.Z_arm64.deb
 
 # ordinary 64-bit PCs
-wget https://github.com/aurora-media/aurora-releases/releases/latest/download/aurora-vX.Y.Z-linux-amd64.deb
+wget https://github.com/aurora-media/aurora-releases/releases/latest/download/aurora_vX.Y.Z_amd64.deb
 ```
 
 Replace `vX.Y.Z` with the version on the
@@ -164,7 +164,7 @@ Replace `vX.Y.Z` with the version on the
 **2. Install it.** `apt` pulls in FFmpeg for you:
 
 ```bash
-sudo apt install ./aurora-vX.Y.Z-linux-arm64.deb
+sudo apt install ./aurora_vX.Y.Z_arm64.deb
 ```
 
 **3. That is it.** The package created an `aurora` system user, enabled the service and
@@ -199,7 +199,7 @@ them gone.
 ### Fedora, RHEL, Rocky
 
 ```bash
-sudo dnf install ./aurora-vX.Y.Z-linux-x86_64.rpm
+sudo dnf install ./aurora_vX.Y.Z_x86_64.rpm
 ```
 
 Everything else is identical to the above.
@@ -454,7 +454,7 @@ replacement — that would throw away whatever they were built to test.
 
 On Windows, downloading the latest `-windows-setup.exe` and running it over the top is
 a perfectly good update: it stops the service, replaces the files, and keeps your data
-folder, your port and your accounts. The same goes for `apt install ./aurora-*.deb`
+folder, your port and your accounts. The same goes for `apt install ./aurora_*.deb`
 on Linux.
 
 You never need to uninstall first, and uninstalling never takes your library, accounts
