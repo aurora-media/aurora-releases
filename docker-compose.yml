@@ -3,14 +3,16 @@
 #   1. point the media line at your own folder
 #   2. set TZ to your timezone, so "watched last night" means last night
 #
-#   docker compose up -d      then open http://<this-machine-ip>:8096
+#   docker compose up -d --build      then open http://<this-machine-ip>:8096
 #
 # The image carries FFmpeg and MKVToolNix, so nothing else has to be installed.
 # It runs on amd64 and arm64, a Raspberry Pi included.
 
 services:
   aurora:
-    image: ghcr.io/aurora-media/aurora:latest
+    # Built on this machine from the published release; takes about a minute.
+    build: https://github.com/aurora-media/aurora-releases.git
+    image: aurora
     container_name: aurora
     restart: unless-stopped
     ports:

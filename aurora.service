@@ -1,12 +1,12 @@
 [Unit]
 Description=Aurora Media Server
-Documentation=https://github.com/aurora-media/aurora
+Documentation=https://github.com/aurora-media/aurora-releases
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/aurora -addr :8096 -web /usr/share/aurora/web -data /var/lib/aurora
+ExecStart=/opt/aurora/aurora -addr :8096 -web /opt/aurora/web -data /var/lib/aurora
 # Restart is what makes updating from inside the app work: Aurora replaces its
 # own binary and exits cleanly, and systemd starts the new one. Without this an
 # update would simply stop the server.
@@ -17,7 +17,8 @@ Group=aurora
 StateDirectory=aurora
 
 # Aurora reads media from wherever the owner points it and writes only to its
-# own state directory, so it is given no more of the system than that.
+# own state directory and to /opt/aurora, where updates go, so it is given no
+# more of the system than that.
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=full

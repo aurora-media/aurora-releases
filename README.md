@@ -179,7 +179,7 @@ journalctl -u aurora -f          # watch what it is doing, Ctrl+C to stop watchi
 
 | Thing | Where |
 |---|---|
-| Program | `/usr/bin/aurora`, web app in `/usr/share/aurora/web` |
+| Program | `/opt/aurora` — the binary and the web app, owned by the `aurora` user so updates from inside the app work. `/usr/bin/aurora` points at it. |
 | Your data | `/var/lib/aurora` — database, accounts, history, artwork, cache |
 | Service | `/lib/systemd/system/aurora.service`, runs as the `aurora` user |
 | Logs | `journalctl -u aurora` |
@@ -193,8 +193,8 @@ sudo systemctl restart aurora
 ```
 
 **Uninstalling:** `sudo apt remove aurora`. `/var/lib/aurora` is deliberately left
-alone, so your accounts and history survive. `sudo apt purge aurora` if you really
-want it gone, and delete `/var/lib/aurora` by hand.
+alone, so your accounts and history survive. Delete it by hand if you really want
+them gone.
 
 ### Fedora, RHEL, Rocky
 
@@ -264,24 +264,28 @@ developer account, which Aurora does not have yet.
 ## Docker
 
 The image bundles FFmpeg and MKVToolNix, so there is nothing else to install. It runs
-on amd64 and arm64 (Raspberry Pi included).
+on amd64 and arm64 (Raspberry Pi included). Your machine builds it from the published
+release, which takes about a minute and compiles nothing.
 
-**One command:**
+**Two commands:**
 
 ```bash
+docker build -t aurora https://github.com/aurora-media/aurora-releases.git
+
 docker run -d --name aurora --restart unless-stopped \
   -p 8096:8096 \
   -v aurora-data:/data \
   -v /path/to/your/media:/path/to/your/media:ro \
-  ghcr.io/aurora-media/aurora:latest
+  aurora
 ```
 
-**Or with compose** — take [`docker-compose.yml`](docker-compose.yml) from this repository, or save this and run `docker compose up -d`:
+**Or with compose** — take [`docker-compose.yml`](docker-compose.yml) from this repository, or save this and run `docker compose up -d --build`:
 
 ```yaml
 services:
   aurora:
-    image: ghcr.io/aurora-media/aurora:latest
+    build: https://github.com/aurora-media/aurora-releases.git
+    image: aurora
     container_name: aurora
     restart: unless-stopped
     ports:
@@ -306,10 +310,10 @@ Then open `http://<the-machine's-ip>:8096`.
 | Where its data lives | the `/data` volume; back that up and you have backed up everything |
 | Metadata key | set it in the app later, or pass `-e TMDB_API_KEY=...` |
 
-**Updating:** `docker compose pull && docker compose up -d`, or
-`docker pull ghcr.io/aurora-media/aurora:latest` and recreate the container. Updating
-from inside the app is deliberately disabled in a container — there, the image *is*
-the unit of deployment.
+**Updating:** `docker compose build --no-cache && docker compose up -d`, or run the `docker build` line again and
+recreate the container. Your data is in the volume and is not touched. Updating from
+inside the app is deliberately disabled in a container — there, the image *is* the unit
+of deployment.
 
 **Unraid / CasaOS / Synology:** any of them will take the compose file above. Point the
 media volume at your share, keep `:ro`, and use `http://<host>:8096/icon.svg` if it
@@ -354,7 +358,7 @@ environment — useful when the command line is not yours to change:
 # aurora.conf
 addr = :8096
 data = /var/lib/aurora
-web  = /usr/share/aurora/web
+web  = /opt/aurora/web
 ```
 
 ```bash
@@ -393,7 +397,8 @@ in a running server rather than a stopped one.
 
 1. Open `http://localhost:8096`, or `http://<this-machine-ip>:8096` from another
    device on the same network.
-2. Register. **The first account becomes the admin.**
+2. Create the administrator account. Aurora asks for it the first time it is opened,
+   and only then: registration closes behind you.
 3. **Settings → Add library**, pick a type, and browse to the folder.
 
 The folder picker browses the **server's** disk, not the disk of the device you are
@@ -409,9 +414,19 @@ browsing from. If Aurora runs on a Pi, you are looking at the Pi.
 Scanning is immediate; artwork and metadata arrive in the background. Music skips the
 scrapers entirely.
 
+**Everybody else in the house** gets an account from you, in **Dashboard → Users and
+profiles**. Nobody can sign themselves up.
+
 ---
 
 ## Updating
+
+> **Coming from 0.4.2 or older on Windows?** Run the new installer once and it keeps your
+> port and data folder. The 0.4 installers did not, so if you moved either one, use this
+> version or newer rather than reinstalling an old one.
+>
+> **On Debian or Ubuntu**, install the new `.deb` once by hand. From then on the button
+> below works; in the older packages it had no permission to replace the program.
 
 **Dashboard → Updates.**
 
@@ -433,13 +448,13 @@ replacement — that would throw away whatever they were built to test.
 | **Windows service** | The new binary replaces the old one in place and Aurora exits; Windows restarts the service within seconds. Your data folder, `aurora.conf` and the FFmpeg beside it are untouched. |
 | **Linux package** | Same, and systemd restarts it (`Restart=always`). The package manager is not involved, so `apt list --upgradable` will not mention Aurora. |
 | **Portable archive** | The binary is replaced, but nothing restarts it — start it again yourself. |
-| **Docker** | Updating from inside the app is disabled on purpose: the image is the unit of deployment. `docker compose pull && docker compose up -d`. |
+| **Docker** | Updating from inside the app is disabled on purpose: the image is the unit of deployment. `docker compose build --no-cache && docker compose up -d`. |
 
 ### Or just run the new installer
 
 On Windows, downloading the latest `-windows-setup.exe` and running it over the top is
 a perfectly good update: it stops the service, replaces the files, and keeps your data
-folder, your port and your firewall rule. The same goes for `apt install ./aurora-*.deb`
+folder, your port and your accounts. The same goes for `apt install ./aurora-*.deb`
 on Linux.
 
 You never need to uninstall first, and uninstalling never takes your library, accounts
@@ -491,7 +506,7 @@ after twelve idle hours.
 
 ### …get subtitles
 
-Embedded tracks appear on their own. **Buscar online** searches OpenSubtitles (needs a
+Embedded tracks appear on their own. **Search online** searches OpenSubtitles (needs a
 free key, see below).
 
 Either way Aurora lines them up against the film's own audio: a subtitle timed for a
@@ -551,26 +566,10 @@ find them by comparing the audio of two episodes.
 
 ### …make a playlist
 
-**Listas** in the sidebar. Create one, then right-click anything in the library and
+**Lists** in the sidebar. Create one, then right-click anything in the library and
 choose *Add to a list*. A list is a view, not a folder: removing something from
 one never touches the file, and lists belong to the account that made them, so two
 people in a house do not share them.
-
-### …sync with Trakt
-
-**Dashboard → Plugins → Trakt** takes a Client ID and Client Secret. Aurora
-ships neither: an application that embeds its own OAuth secret has published it to
-everyone who downloads it. Create a free application at *trakt.tv → Settings → Your
-API Apps*, Redirect URI `urn:ietf:wg:oauth:2.0:oob`, and paste the two values.
-
-Each person then links their own account in **Account → Trakt**: Aurora shows a short
-code, you type it into trakt.tv on whatever device is nearest, and the page notices
-by itself. After that, finishing something here marks it there, and **Traer mi
-historial de Trakt** brings an existing history the other way.
-
-Everything is matched on TMDB ids, so a remake or a translated title cannot be
-confused for the original. Anything Aurora never identified has no id to send and is
-skipped.
 
 ### …watch from outside my house
 
@@ -662,7 +661,8 @@ Paste the TMDB key in **Dashboard → Plugins**, or set `TMDB_API_KEY` (see
 
 The language metadata comes back in — titles, synopses, collection names — is the
 **Metadata language** field on the same panel, or `TMDB_LANGUAGE` (`es-ES`, `en-US`,
-`fr-FR`…). The panel wins over the variable. It defaults to `es-ES`; after changing it,
+`fr-FR`…). The panel wins over the variable. It starts out as the language of the browser
+that created the administrator account; after changing it,
 rescrape a library to apply it to what is already catalogued.
 
 There is no IMDb API to use: IMDb sells bulk datasets and has no free public API. TMDB

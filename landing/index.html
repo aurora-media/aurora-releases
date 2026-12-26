@@ -601,7 +601,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           <tr><td>Desktop installer</td><td class="us">Windows, Linux, Raspberry Pi</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><td>Music libraries</td><td class="us">Built in</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><td>Updates from inside the app</td><td class="us">One button</td><td>Manual</td><td>Yes</td><td>Yes</td></tr>
-          <tr><td>Docker image</td><td class="us">Official, amd64 and arm64</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Docker image</td><td class="us">Yes, amd64 and arm64</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
           <tr><td>Hardware transcoding</td><td class="us">Built in, auto-detected</td><td>Yes</td><td>Paid tier</td><td>Paid tier</td></tr>
         </tbody>
       </table>
@@ -696,7 +696,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       <div class="box">
         <h3>Docker</h3>
         <p>FFmpeg and MKVToolNix inside, amd64 and arm64. Nothing else to install.</p>
-        <code>docker run -d -p 8096:8096   -v aurora-data:/data   ghcr.io/aurora-media/aurora</code>
+        <code>docker build -t aurora https://github.com/aurora-media/aurora-releases.git &amp;&amp; docker run -d -p 8096:8096 -v aurora-data:/data aurora</code>
       </div>
       <div class="box">
         <h3>macOS</h3>
