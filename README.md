@@ -62,7 +62,8 @@ along without.
 | A Raspberry Pi (Raspberry Pi OS) | `aurora_vX.Y.Z_arm64.deb` |
 | Debian, Ubuntu, Mint on a normal PC | `aurora_vX.Y.Z_amd64.deb` |
 | Fedora, RHEL, Rocky | `aurora_vX.Y.Z_x86_64.rpm` |
-| A Mac | `aurora-vX.Y.Z-macos-applesilicon.tar.gz` (M1 or later) or `-macos-intel` |
+| A Mac | `aurora-vX.Y.Z-macos.dmg` (Apple silicon and Intel) |
+| An Android phone, tablet or television | `aurora-vX.Y.Z-android.apk` — [the app](#watching-on-a-tv-a-phone-or-a-tablet), not the server |
 | A NAS, Unraid, CasaOS, or you already use Docker | [the container image](#docker) |
 
 Everything is on the [latest release page](https://github.com/aurora-media/aurora-releases/releases/latest),
@@ -208,11 +209,28 @@ Everything else is identical to the above.
 
 ## macOS, step by step
 
-**1. Download** `aurora-vX.Y.Z-macos-applesilicon.tar.gz` (M1 or newer) or
-`aurora-vX.Y.Z-macos-intel.tar.gz` from the
-[latest release](https://github.com/aurora-media/aurora-releases/releases/latest).
+**1. Download** `aurora-vX.Y.Z-macos.dmg` from the
+[latest release](https://github.com/aurora-media/aurora-releases/releases/latest). The
+same file is for Apple silicon and Intel, macOS 11.3 or later.
 
-**2. Install FFmpeg**, once, in Terminal:
+**2. Open it and drag Aurora to Applications.**
+
+**3. Open Aurora from Applications.** The first time, macOS refuses: *"Aurora" Not
+Opened*. That is because the app is not signed with a paid Apple developer account,
+which Aurora does not have. Click **Done**, then go to **System Settings → Privacy &
+Security**, scroll down to the line about Aurora and click **Open Anyway**. Once only.
+
+**4. Say where your library is:**
+
+- **On this Mac** — the Mac becomes the server. It starts with your session and keeps
+  running when you close the window, so the television can use it too.
+- **On another device** — the window connects to an Aurora you already have, on a
+  Raspberry Pi for instance. Type its address: `http://192.168.1.10:8096`.
+
+Change your mind in the **Aurora** menu: *Use Another Server…*, or *Stop Serving from
+This Mac*.
+
+**5. If this Mac is the server, install FFmpeg**, once, in Terminal:
 
 ```bash
 brew install ffmpeg
@@ -220,44 +238,8 @@ brew install ffmpeg
 
 No Homebrew? Install it from [brew.sh](https://brew.sh) first — one pasted command.
 
-**3. Unpack and run:**
-
-```bash
-cd ~/Downloads
-tar xzf aurora-vX.Y.Z-macos-applesilicon.tar.gz
-cd aurora-vX.Y.Z-macos-applesilicon
-./aurora -web ./web -data ~/Library/Application\ Support/Aurora
-```
-
-macOS may say the binary is from an unidentified developer: *System Settings → Privacy
-& Security → Open Anyway*, once.
-
-**4. Open** `http://localhost:8096`.
-
-**5. To keep it running** after you close Terminal, and to start it with your session,
-save this as `~/Library/LaunchAgents/shop.auroramedia.server.plist`, with the two paths
-corrected, then `launchctl load -w ~/Library/LaunchAgents/shop.auroramedia.server.plist`:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>Label</key><string>shop.auroramedia.server</string>
-  <key>ProgramArguments</key>
-  <array>
-    <string>/Users/YOU/Aurora/aurora</string>
-    <string>-web</string><string>/Users/YOU/Aurora/web</string>
-    <string>-data</string><string>/Users/YOU/Library/Application Support/Aurora</string>
-  </array>
-  <key>RunAtLoad</key><true/>
-  <key>KeepAlive</key><true/>
-</dict>
-</plist>
-```
-
-A signed `.dmg` that does all of this for you is coming; it needs a paid Apple
-developer account, which Aurora does not have yet.
+Prefer no app at all? The `macos-applesilicon` and `macos-intel` archives work as
+described in [Install without an installer](#install-without-an-installer-any-platform).
 
 ---
 
@@ -478,13 +460,26 @@ your media is actually attached to.
 
 ## Watching on a TV, a phone or a tablet
 
-**On a television**, open `http://<server-ip>:8096` in the TV's own browser. The whole
-interface is built for a remote: arrows move, OK selects, back goes back. There is no
-box to buy and nothing to sideload.
+**In the browser**, everywhere: open `http://<server-ip>:8096`. On a television the whole
+interface works with the remote: arrows move, OK selects, back goes back. On a phone you
+can add Aurora to the home screen.
 
-**On a phone or tablet**, the browser works, and you can add Aurora to the home screen
-for a full-screen app. A native Android app is in progress and is deliberately not
-published yet.
+**The Android app**, for phones, tablets, Android TV, Google TV and Fire TV. One file for
+all of them: `aurora-vX.Y.Z-android.apk`, from the
+[latest release](https://github.com/aurora-media/aurora-releases/releases/latest).
+Android 7 or later.
+
+- *On a phone or tablet:* open the link in its browser, tap the downloaded file, and allow
+  the browser to install apps when Android asks.
+- *On a television:* install **Downloader** from the TV's own store, allow it to install
+  apps (*Settings → Apps → Security → Unknown sources*), and type the address of the file.
+  Or, from a computer: `adb connect <tv-ip>` and `adb install aurora-vX.Y.Z-android.apk`.
+
+It looks for Aurora on your network and offers what it finds. To update, install the
+newer file on top; you stay signed in.
+
+**Your phone as the remote.** On the screen you want to control, go to **Account → Phone
+remote** and turn it on (in the TV app it already is). Then open **Remote** on your phone.
 
 ---
 
@@ -559,10 +554,38 @@ and lists, and you can limit which libraries it sees at all.
 
 **Settings → Appearance.** Presets, plus a CSS box that can override anything on the page.
 
-### …skip intros
+### …skip intros, recaps and credits
 
-**Settings → Show** while an episode is playing. Set the markers by hand, or let Aurora
-find them by comparing the audio of two episodes.
+Aurora reads them from the chapters inside the file when they are there. When they are
+not, **Settings → Show** while an episode is playing: set the markers by hand, or let
+Aurora find them by comparing the audio of two episodes.
+
+It can also look them up in TheIntroDB, IntroDB and AniSkip, which their communities fill
+in. That is **off** until you turn it on in **Dashboard → Skip intros**, because it tells
+those sites which episode is being played. It never tells them who you are.
+
+### …agree on what to watch
+
+**What shall we watch?** in the sidebar. Say how long you have, or when you must be
+finished, and it only shows what fits. **Vote from your phones** puts a code on the
+screen: everyone scans it, swipes yes or no, and the first film you all say yes to wins.
+Nobody needs an account, but the phones have to be on your network.
+
+### …remember where I was in a show
+
+Open the show and press **Where was I?** It plays short scenes from the last episodes you
+watched, and stops before anything you have not seen.
+
+### …hear the dialogue
+
+In the player, **What did they say?** (or `Q`) goes back ten seconds with subtitles on, and
+takes them off again. **Night mode** (or `N`) lifts voices and holds down loud noises.
+
+### …find out what is wrong with my library
+
+**Dashboard → Library check-up** lists duplicates, missing episodes and files that will be
+trouble to play. For those last ones, **Prepare overnight** makes a lighter version while
+nobody is watching. Your originals are not touched.
 
 ### …make a playlist
 
