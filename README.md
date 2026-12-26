@@ -64,6 +64,7 @@ along without.
 | Fedora, RHEL, Rocky | `aurora_vX.Y.Z_x86_64.rpm` |
 | A Mac | `aurora-vX.Y.Z-macos.dmg` (Apple silicon and Intel) |
 | An Android phone, tablet or television | `aurora-vX.Y.Z-android.apk` — [the app](#watching-on-a-tv-a-phone-or-a-tablet), not the server |
+| A Samsung television | `aurora-vX.Y.Z-samsung-tv.wgt` — [the app](#watching-on-a-tv-a-phone-or-a-tablet), which you sign for your own TV |
 | A NAS, Unraid, CasaOS, or you already use Docker | [the container image](#docker) |
 
 Everything is on the [latest release page](https://github.com/aurora-media/aurora-releases/releases/latest),
@@ -478,8 +479,32 @@ Android 7 or later.
 It looks for Aurora on your network and offers what it finds. To update, install the
 newer file on top; you stay signed in.
 
-**Your phone as the remote.** On the screen you want to control, go to **Account → Phone
-remote** and turn it on (in the TV app it already is). Then open **Remote** on your phone.
+**The Samsung TV app**, for televisions with Tizen (tried on a 2025 model). Samsung only
+lets a television install an app signed with a certificate made for that very television,
+so this one takes some patience, once. If you would rather not, the TV's own browser
+opens Aurora too.
+
+1. On the TV, open **Apps**, press `12345` on the remote (or on the on-screen number pad),
+   turn **Developer mode** on, type your computer's address and restart the TV.
+2. On the computer, install [Tizen Studio](https://developer.tizen.org/development/tizen-studio/download)
+   with the *Samsung Certificate Extension*. Connect to the TV in **Device Manager**, then
+   create a *Samsung* certificate in **Certificate Manager**. It asks for a Samsung account.
+3. Sign and install, with the name you gave the certificate:
+
+   ```
+   sdb connect <tv-ip>
+   tizen package -t wgt -s <certificate-name> -- aurora-vX.Y.Z-samsung-tv.wgt
+   tizen install -n aurora-vX.Y.Z-samsung-tv.wgt
+   ```
+
+**Sign in with your phone.** On a television the sign-in page shows a code. Scan it, say
+yes on the phone, and the TV is in: no password typed with a remote.
+
+**Your phone as remote and keyboard.** After that the phone stays on as the remote. Move
+around, pause, change the volume, and when the TV is on a text field, type on the phone:
+the words appear on the TV as you write. Any film's page on the phone also gets a
+**Play on…** button. To pick up another phone later, choose **Use your phone** in the TV's
+menu and scan. On a computer, turn it on first in **Account → Phone remote**.
 
 ---
 
