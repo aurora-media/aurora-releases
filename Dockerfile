@@ -5,7 +5,7 @@
 # Nothing is compiled. It downloads the same archive the releases page offers,
 # for amd64 or arm64, whichever this machine is.
 FROM alpine:3.21
-ARG VERSION=v0.6.0
+ARG VERSION=v0.7.0
 ARG TARGETARCH
 RUN apk add --no-cache ffmpeg mkvtoolnix tzdata ca-certificates \
  && case "${TARGETARCH:-$(apk --print-arch)}" in \
@@ -22,9 +22,7 @@ RUN apk add --no-cache ffmpeg mkvtoolnix tzdata ca-certificates \
 # separately, and read-only.
 VOLUME /data
 EXPOSE 8096
-# AURORA_MANAGED turns the in-app update button into an explanation: replacing
-# the binary inside a container lasts until the container is recreated.
-ENV AURORA_ADDR=:8096 AURORA_DATA=/data AURORA_WEB=/app/web AURORA_MANAGED=docker
+ENV AURORA_ADDR=:8096 AURORA_DATA=/data AURORA_WEB=/app/web
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s \
   CMD wget -qO- http://127.0.0.1:8096/api/version >/dev/null || exit 1
 ENTRYPOINT ["/app/aurora"]

@@ -538,6 +538,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
         <p>Your library, always on. Zap with up and down when you don't feel like choosing.</p>
       </div>
       <div class="cell">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v11m-4-4 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>
+        <h3>Take it on the plane</h3>
+        <p>Download a film or an episode onto your phone and watch it with no signal at all. Aurora remembers where you stopped when you get home.</p>
+      </div>
+      <div class="cell">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.3 2.2 2 3.5 2s2.5-.7 3.5-2M9 9.5v.5M15 9.5v.5"/></svg>
+        <h3>Safe to hand to a child</h3>
+        <p>Only what suits their age, for as long as you say. When time is up it stops, and getting out takes your PIN.</p>
+      </div>
+      <div class="cell">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="16" y="10" width="6" height="11" rx="1.5"/><path d="M5 18h7m-2.5-2.5L12 18l-2.5 2.5"/></svg>
+        <h3>From the sofa to the bed</h3>
+        <p>Move what is playing from the television to your phone, or back, at the very same second.</p>
+      </div>
+      <div class="cell">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a7 7 0 0 0-7 7v3l-2 4h18l-2-4V9a7 7 0 0 0-7-7z"/><path d="M9 20a3 3 0 0 0 6 0"/></svg>
         <h3>Nothing phones home</h3>
         <p>No telemetry, no account with us, no licence server. Aurora works with the internet unplugged, and your library is nobody's business but yours.</p>
@@ -623,7 +638,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
       </table>
     </div>
     <p class="caption" style="text-align:left;margin-top:14px">
-      Aurora's prices and launch scope are provisional. Competitor features can vary by platform and plan;
+      Competitor features can vary by platform and plan;
       consult <a href="https://jellyfin.org/">Jellyfin</a>, <a href="https://www.plex.tv/">Plex</a> and
       <a href="https://emby.media/">Emby</a> before deciding.
     </p>
@@ -649,7 +664,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           <li><span class="tick">✦</span><span>Direct play, on-demand transcoding, and <b>hardware transcoding</b> when there is a GPU</span></li>
           <li><span class="tick">✦</span><span><b>Exact intro &amp; outro detection</b> by audio fingerprint</span></li>
           <li><span class="tick">✦</span><span><b>Online subtitles in any language</b> OpenSubtitles carries, matched to your exact file</span></li>
-          <li><span class="tick">✦</span><span><b>Parental controls</b> — choose which libraries each account sees</span></li>
+          <li><span class="tick">✦</span><span><b>Kids mode</b> — by age, with a daily limit and a PIN — and a choice of libraries for each account</span></li>
           <li><span class="tick">✦</span><span><b>Watch together</b> — share a link and watch in step; whoever you send it to needs no account, no app and nothing installed</span></li>
           <li><span class="tick">✦</span><span><b>Classic cinema</b> — a public-domain catalogue you can add in one click</span></li>
           <li><span class="tick">✦</span><span><b>Keep a copy offline</b> — pull anything down to the server's own disk</span></li>
@@ -662,7 +677,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
           <li><span class="tick">✦</span><span>Yearly viewing recap</span></li>
           <li><span class="tick">✦</span><span>Remote-control navigation in any TV browser, an <b>Android app</b> for phones and televisions, and one for <b>Samsung TVs</b></span></li>
           <li><span class="tick">✦</span><span>Your phone as <b>remote and keyboard</b>: scan a code to sign the TV in, then type on it from the sofa</span></li>
-          <li><span class="tick">✦</span><span>Updates from inside the app, one button</span></li>
+          <li><span class="tick">✦</span><span><b>Downloads onto your phone</b>, to watch with no connection</span></li>
+          <li><span class="tick">✦</span><span>Aurora says when there is a new version, and one button installs it</span></li>
         </ul>
         <a class="btn btn-primary" href="https://github.com/aurora-media/aurora-releases/releases/latest" rel="noopener">Download</a>
       </div>
@@ -683,7 +699,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     <div class="obs">
       <p class="sub" style="margin-top:46px"><strong style="color:var(--paper)">Being built next</strong></p>
       <div class="soon">
-        <span class="chip">Downloads onto your phone, for a flight</span>
         <span class="chip">Live TV and recording</span>
         <span class="chip">Access from outside, without opening a port</span>
                         <span class="chip">iPhone and iPad app</span>

@@ -293,10 +293,11 @@ Then open `http://<the-machine's-ip>:8096`.
 | Where its data lives | the `/data` volume; back that up and you have backed up everything |
 | Metadata key | set it in the app later, or pass `-e TMDB_API_KEY=...` |
 
-**Updating:** `docker compose build --no-cache && docker compose up -d`, or run the `docker build` line again and
-recreate the container. Your data is in the volume and is not touched. Updating from
-inside the app is deliberately disabled in a container — there, the image *is* the unit
-of deployment.
+**Updating:** the button inside the app works here too. It updates this container, so if
+you ever recreate it from an old image you are back on that image's version until you
+press it again. To renew the image itself: `docker compose build --no-cache && docker
+compose up -d`, or run the `docker build` line again and recreate the container. Either
+way your data is in the volume and is not touched.
 
 **Unraid / CasaOS / Synology:** any of them will take the compose file above. Point the
 media volume at your share, keep `:ro`, and use `http://<host>:8096/icon.svg` if it
@@ -411,12 +412,22 @@ profiles**. Nobody can sign themselves up.
 > **On Debian or Ubuntu**, install the new `.deb` once by hand. From then on the button
 > below works; in the older packages it had no permission to replace the program.
 
-**Dashboard → Updates.**
+**Aurora tells you.** When a new version is out, an administrator sees a notice on opening
+Aurora, with what changed and one button. It downloads the build **for its own platform**
+from [aurora-releases](https://github.com/aurora-media/aurora-releases/releases), checks it
+arrived intact, swaps itself, restarts and comes back. *Later* asks again the next day, and
+**Dashboard → Updates** has the same button whenever you want it.
 
-Aurora checks [aurora-releases](https://github.com/aurora-media/aurora-releases/releases)
-for a newer build **of its own platform**, shows what changed,
-and one button downloads it, swaps itself and restarts. The browser waits for the
-server to come back and offers a reload.
+The apps look after themselves in the same way:
+
+| App | What happens |
+|---|---|
+| **Android** phone, tablet or TV | The app offers the new version, downloads it and installs it. Android asks you to allow Aurora to install apps the first time, and may ask you to confirm. |
+| **Mac** | The app offers it, replaces itself and opens again. If this Mac is the server, the server goes with it. |
+| **Samsung TV** | Nothing to do: the app shows what your server serves, so it is up to date when the server is. |
+
+**Account** has **Check for updates** in the Android app, and the **Aurora** menu in the Mac
+one. Versions before 0.7 do not have any of this in the apps, so install 0.7 by hand once.
 
 The previous binary is kept beside the new one as `aurora.old`, so recovering from a
 release that will not start is renaming one file rather than finding another computer.
@@ -430,8 +441,8 @@ replacement — that would throw away whatever they were built to test.
 |---|---|
 | **Windows service** | The new binary replaces the old one in place and Aurora exits; Windows restarts the service within seconds. Your data folder, `aurora.conf` and the FFmpeg beside it are untouched. |
 | **Linux package** | Same, and systemd restarts it (`Restart=always`). The package manager is not involved, so `apt list --upgradable` will not mention Aurora. |
-| **Portable archive** | The binary is replaced, but nothing restarts it — start it again yourself. |
-| **Docker** | Updating from inside the app is disabled on purpose: the image is the unit of deployment. `docker compose build --no-cache && docker compose up -d`. |
+| **Portable archive** | The binary is replaced and starts itself again. |
+| **Docker** | The program inside the container is replaced. Recreating the container from an old image brings that version back; [renew the image](#docker) when you do. |
 
 ### Or just run the new installer
 
@@ -476,8 +487,8 @@ Android 7 or later.
   apps (*Settings → Apps → Security → Unknown sources*), and type the address of the file.
   Or, from a computer: `adb connect <tv-ip>` and `adb install aurora-vX.Y.Z-android.apk`.
 
-It looks for Aurora on your network and offers what it finds. To update, install the
-newer file on top; you stay signed in.
+It looks for Aurora on your network and offers what it finds. It [updates
+itself](#updating) and you stay signed in.
 
 **The Samsung TV app**, for televisions with Tizen (tried on a 2025 model). Samsung only
 lets a television install an app signed with a certificate made for that very television,
@@ -574,6 +585,28 @@ metadata to protect.
 
 **Dashboard → Users and profiles.** Each account gets its own watch history, resume points
 and lists, and you can limit which libraries it sees at all.
+
+### …hand the TV to a child
+
+**Dashboard → Kids mode.** Choose a PIN, then mark an account as a child's under **Users and
+profiles**: up to what age it sees, and how long a day. From the menu, **Kids mode** hands
+over the screen you are on, and leaving it takes the PIN. When time is up the film stops,
+and the PIN gives another half hour.
+
+Films whose age rating is unknown stay hidden from children until you set one, on the same
+page. The daily limit does not reach films already downloaded onto a phone.
+
+### …take a film on a trip
+
+Open it and press **Download**: at its best, or a small 720p version. In the Android app it
+is kept inside Aurora and plays with no connection, subtitles included, under **On this
+phone**; where you got to is passed on when you are home again. Anywhere else, an iPhone
+included, you get an ordinary video file.
+
+### …carry on watching on another screen
+
+While something plays, the remote on your phone has **Carry on here**, and the player has
+**Move to…** with the names of your other screens. It carries on at the same second.
 
 ### …change how it looks
 
