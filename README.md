@@ -589,6 +589,17 @@ metadata to protect.
 **Dashboard → Users and profiles.** Each account gets its own watch history, resume points
 and lists, and you can limit which libraries it sees at all.
 
+### …share one TV between several people
+
+Press your picture, top right → **Switch person** → **Add a person**, and have them sign in
+once. From then on Aurora asks **Who's watching?** when it opens there, and switching takes
+one press and no password — so on a screen you share, anybody can pick any account that was
+added to it. **Sign out** takes yours off that screen. Children's accounts appear by
+themselves, and leaving one still takes the PIN.
+
+To change your picture, press it under **Account settings**: there are drawn characters, a
+set for children, and the cast of whatever is in your library.
+
 ### …hand the TV to a child
 
 **Dashboard → Kids mode.** Choose a PIN, then mark an account as a child's under **Users and
