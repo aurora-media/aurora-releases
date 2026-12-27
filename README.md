@@ -746,7 +746,7 @@ your own database or environment, never in this repo.
 
 | Service | Needed for | Where to get it |
 |---|---|---|
-| TMDB | posters, synopses, cast, the Streaming catalogue | free and instant at [themoviedb.org](https://www.themoviedb.org/settings/api) |
+| TMDB | posters, synopses, cast, the Discover page | free and instant at [themoviedb.org](https://www.themoviedb.org/settings/api) |
 | AniList | anime metadata | none needed |
 | TheTVDB | anime episode ordering (optional) | [thetvdb.com](https://thetvdb.com/subscribe) |
 | OpenSubtitles | subtitles in any language (optional) | free account at [opensubtitles.com](https://www.opensubtitles.com/consumers) |
