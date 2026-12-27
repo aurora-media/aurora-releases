@@ -594,11 +594,31 @@ and lists, and you can limit which libraries it sees at all.
 Press your picture, top right → **Switch person** → **Add a person**, and have them sign in
 once. From then on Aurora asks **Who's watching?** when it opens there, and switching takes
 one press and no password — so on a screen you share, anybody can pick any account that was
-added to it. **Sign out** takes yours off that screen. Children's accounts appear by
+added to it, unless it has a PIN: each person can set their own in **Account settings**, and
+it is then asked whenever Aurora opens or somebody switches to them. Forgot it? Sign in with
+your password. **Sign out** takes yours off that screen. Children's accounts appear by
 themselves, and leaving one still takes the PIN.
 
 To change your picture, press it under **Account settings**: there are drawn characters, a
-set for children, and the cast of whatever is in your library.
+set for children, and the cast of whatever is in your library. From a phone or a computer
+you can also upload a photo, and drag and zoom it until it sits right.
+
+### …close my account on a lost phone
+
+**Account settings → Where your account is open** lists every screen where you are signed in,
+with when it was last used. **Close** signs that one out; **Close all the others** leaves only
+the one in your hand. If somebody may know your password, change it as well.
+
+### …bring my history from Jellyfin or Plex
+
+**Account settings → Bring what you have already watched**, from a computer or a phone. Films and
+episodes that are in both places get their watched mark and the point where you left off; what
+you have already watched further here stays as it is. Nothing is changed on the other server
+and its password is not kept.
+
+- **Jellyfin** asks for its address and your user there. Only an administrator of Aurora can
+  do this, because it makes the server connect to the address you type.
+- **Plex** gives you a code to enter at plex.tv/link.
 
 ### …hand the TV to a child
 
