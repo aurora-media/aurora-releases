@@ -18,8 +18,8 @@ if (yr) yr.textContent = new Date().getFullYear();
   // Screenshot parallax: each shot drifts by its own small factor as it
   // crosses the viewport. Read positions and write transforms inside one
   // rAF frame, so scrolling never has to wait on layout.
-  const shots = [...document.querySelectorAll('.shot img')].map((img) => ({
-    img, depth: parseFloat(img.closest('.shot').dataset.depth) || 0.06,
+  const shots = [...document.querySelectorAll('.shot[data-depth] img')].map((img) => ({
+    img, depth: parseFloat(img.closest('.shot').dataset.depth) || 0,
   }));
   if (shots.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     let queued = false;
@@ -37,6 +37,24 @@ if (yr) yr.textContent = new Date().getFullYear();
     addEventListener('resize', onScroll);
     draw();
   }
+
+// ---------- the tour ----------
+// Started from here and not with autoplay, so whoever asked their device for
+// less movement gets the picture and a play button instead.
+const tour = document.getElementById('tour');
+const tourBtn = document.getElementById('tourBtn');
+if (tour && tourBtn) {
+  tourBtn.hidden = false;
+  const show = () => {
+    tourBtn.classList.toggle('off', tour.paused);
+    tourBtn.setAttribute('aria-label', tour.paused ? 'Play the video' : 'Pause the video');
+  };
+  tour.addEventListener('play', show);
+  tour.addEventListener('pause', show);
+  tourBtn.addEventListener('click', () => { if (tour.paused) tour.play().catch(() => {}); else tour.pause(); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) tour.play().catch(() => {});
+  show();
+}
 
 // ---------- mobile menu ----------
 const menuBtn = document.getElementById('menuBtn');

@@ -1,22 +1,7 @@
-# Screenshots for the landing page
+# Pictures and the tour on the landing page
 
-Drop four PNGs here, named exactly:
+All of them are Aurora itself, pointed at the Blender Foundation's open films and
+a few Creative Commons records, with made-up accounts. An ordinary account and
+not the owner's: the owner also sees the path of each file.
 
-| File | What to capture |
-|------|-----------------|
-| `library.png` | A library view with rows of posters, artwork loaded |
-| `detail.png`  | A film or series detail page: artwork, cast, episodes |
-| `player.png`  | The player, controls visible, subtitle/audio menu open |
-| `recap.png`   | The yearly recap |
-
-Take them at **1600×900** (or any 16:9 — the page scales them) in a
-maximised window, dark theme, with the browser chrome cropped out.
-
-Two things to check before saving:
-
-- **No personal data.** No account name, no email, no file paths, and nothing
-  from the Streaming section — a resolved source URL carries a debrid token.
-- Nothing in shot that you would not put on a billboard: the page is public.
-
-Run them through an optimiser (`squoosh`, `pngquant`) if they come out over
-~400 KB each. They are lazy-loaded, but the page should still feel instant.
+Nothing personal, and no film or sleeve that is not free to show.

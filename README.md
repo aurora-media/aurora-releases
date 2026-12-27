@@ -679,6 +679,17 @@ takes them off again. **Night mode** (or `N`) lifts voices and holds down loud n
 trouble to play. For those last ones, **Prepare overnight** makes a lighter version while
 nobody is watching. Your originals are not touched.
 
+### …get disk space back
+
+**Dashboard → Make room** lists what takes up the most of what everybody has already
+watched. Tick what you want gone and press **Delete what is ticked**. It is deleted from the
+disk for good, so it asks first.
+
+Never listed: what somebody is part way through, or has in Favourites or on a list. Shows
+appear by season, and only when the whole season has been watched. An account that has
+never played anything does not count. Tick **Show what somebody has yet to see as well**
+to see the rest, with the names of who is missing.
+
 ### …make a playlist
 
 **Lists** in the sidebar. Create one, then right-click anything in the library and
